@@ -1,0 +1,6 @@
+<!-- Simple SVG icon for LinkedIn Comment Replier -->
+<svg width="128" height="128" viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="128" height="128" rx="16" fill="#0077B5"/>
+  <path d="M32 48h16v48H32V48zm8-16a8 8 0 100-16 8 8 0 000 16zm16 16h16v48H56V48zm8-16a8 8 0 100-16 8 8 0 000 16z" fill="white"/>
+  <path d="M96 48h8v48h-8V48zm0-16a8 8 0 100-16 8 8 0 000 16z" fill="white"/>
+</svg>
