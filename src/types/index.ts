@@ -21,7 +21,7 @@ export interface ExtensionMessage {
     | 'API_ERROR'
     | 'ACTIVATE_EXTENSION'
     | 'CHECK_STATUS';
-  payload?: any;
+  payload?: unknown;
 }
 
 export interface GenerateReplyMessage extends ExtensionMessage {

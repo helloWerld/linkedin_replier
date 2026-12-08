@@ -1,11 +1,16 @@
-import { GenerateReplyMessage, AIResponse, CommentContext } from '@/types';
+import {
+  ExtensionMessage,
+  GenerateReplyMessage,
+  AIResponse,
+  CommentContext,
+} from '@/types';
 
 // Extension state
 let isExtensionActive = false;
 let currentPostId: string | null = null;
 
 // Expose extension state globally for debugging
-(window as any).linkedinReplierDebug = {
+const linkedinReplierDebug = {
   isActive: () => isExtensionActive,
   currentPostId: () => currentPostId,
   activate: () => activateExtension(),
@@ -30,6 +35,7 @@ let currentPostId: string | null = null;
     return document.querySelectorAll('.linkedin-replier-btn').length;
   },
 };
+Object.assign(window, { linkedinReplierDebug });
 
 // LinkedIn DOM selectors - multiple fallbacks for robustness
 const SELECTORS = {
@@ -136,7 +142,7 @@ function init() {
 
   // Listen for messages from background script
   chrome.runtime.onMessage.addListener(
-    (message: any, _sender, sendResponse) => {
+    (message: ExtensionMessage, _sender, sendResponse) => {
       if (message.type === 'ACTIVATE_EXTENSION') {
         activateExtension();
         sendResponse({ success: true });
@@ -374,7 +380,7 @@ function injectReplyButtons() {
 
     // Additional check: make sure this container actually looks like a comment
     // First check if the container itself contains comment text
-    let commentTextElement = findElementWithinContainer(
+    const commentTextElement = findElementWithinContainer(
       container,
       SELECTORS.commentText
     );
@@ -475,7 +481,7 @@ async function handleReplyButtonClick(commentContainer: Element) {
       if (response.success) {
         showSuggestionsModal(response.data, commentContainer);
       } else {
-        showErrorModal(response.error, commentContainer);
+        showErrorModal(response.error);
       }
 
       // Reset button
@@ -486,7 +492,7 @@ async function handleReplyButtonClick(commentContainer: Element) {
     });
   } catch (error) {
     console.error('Error handling reply button click:', error);
-    showErrorModal('An unexpected error occurred', commentContainer);
+    showErrorModal('An unexpected error occurred');
   }
 }
 
@@ -656,7 +662,7 @@ function createSuggestionsModal(
 }
 
 // Show error modal
-function showErrorModal(error: string, _commentContainer: Element) {
+function showErrorModal(error: string) {
   const modal = document.createElement('div');
   modal.style.cssText = `
     position: fixed;
